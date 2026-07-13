@@ -2,12 +2,99 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Codex 연결 테스트</title>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 24px;
+            display: grid;
+            place-items: center;
+            overflow-x: hidden;
+            color: #172033;
+            background: #f4f7fb;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        main {
+            width: min(100%, 480px);
+            padding: clamp(24px, 7vw, 40px);
+            border: 1px solid #dce3ee;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 16px 40px rgb(23 32 51 / 10%);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0 0 16px;
+            font-size: clamp(1.75rem, 8vw, 2.25rem);
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            margin: 0 0 24px;
+            color: #5b6474;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status.success {
+            color: #08783f;
+            font-weight: 700;
+        }
+
+        button {
+            width: 100%;
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 10px;
+            color: #ffffff;
+            background: #2563eb;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #93b4ff;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+        }
+    </style>
 </head>
 <body>
     <main>
         <h1>Codex 연결 테스트</h1>
-        <p>아직 자동 수정되지 않았습니다.</p>
+        <p id="status" class="status" role="status" aria-live="polite">작업 실행을 기다리고 있습니다.</p>
+        <button id="run-task" type="button">작업 실행</button>
     </main>
+    <script>
+        const runButton = document.querySelector("#run-task");
+        const status = document.querySelector("#status");
+
+        runButton.addEventListener("click", () => {
+            status.textContent = "작업이 성공적으로 실행되었습니다.";
+            status.classList.add("success");
+        });
+    </script>
 </body>
 </html>
